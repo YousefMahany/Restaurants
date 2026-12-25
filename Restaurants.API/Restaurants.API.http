@@ -1,0 +1,107 @@
+@token =CfDJ8JzaqenjPPxDgo__XczLLWR9Dcy7E8L8e8Ahhrxd887d9-vIgZMMH1ybaZP7sc67tV3pImE-bJWHrBRVl4vd-QzN1PS1Xn0AgK9lV1AEIRHDqrkjqUXQk9Tz8dQlSATdNP1k6bB7wJL28bzClDJ5P-CTfmuN5xrTErvC7sJ3tF2_NrHN4RWXVglTBa4OHP6KLHJ8JIlsILI6bsr5q9o4qY5-y7KU8uQCxp_QyUbo8SvVP2KCapEb4be8IZEBbheDccMQr1i6EijQNBzy6erp-8lwEOJ8ymnbf80BjJ1oF39L1LGeRbkdjaB311yMvu3zq7KxfS0f6AwAx6NHnB-0jRQiSNP3ABMvyc9Z21EscvtcuFUs8P9h04eJ2bSOuH4Q2oN9vmMAQhmbWkG4gMCNZK2qmQCrqEojyIvh-K9iVtWmG2XUyIS2zRU9K0GP9cyXRFOFvt3uc_KtI7a2VBF_oCJ94D8aTrWBoK23jKXTJGrL9PaHQnBGuovhNsLl7llJ1j_J0gFZ26OeXLQVxCcRd6EuWxeynqJxGM4YIhgo_HaEhdAjkJzUp2Bz_aO5Rt9RSUh9V7JD8eP9XDwHVxx5Ra5oDdQa8D-GZ40otQcJ8-h_eomjfeAnqnlUVsZeH-6JE-Zj9njdCc7LFcBM9mH3XFT_WFbRCgEhCOxg_zJgXZvtrXOsMb3Cd75rhDwKUEeXrXnEV7_b2otSXl5oqdfVcQqUhCbGwU08OzsUv-6idk8nzddTkeM1FVoGgJ136J2K_TJoqKTG1y1Psiylq7eqAM2rZrdq2awMQFWBh0NG1rjs
+@Restaurants.API_HostAddress = https://localhost:7194
+
+
+
+
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants?searchPhrase=wiza&pageSize=10&pageNumber=1&sortBy=&sortDirection=descending
+#Authorization: Bearer {{token}}
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants/5
+
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/restaurants
+Authorization : Bearer {{token}}
+Content-Type: application/json
+
+{
+  "Name": "Owner Restaurant",
+  "Description": "A cozy restaurant serving a variety of international dishes in a warm and welcoming atmosphere.",
+  "Category": "Indian",
+  "HasDelivery": true,
+  "ContactEmail": "info@tastybites.com",
+  "ContactNumber": "555-1234",
+  "City": "New York",
+  "Street": "123 Main Street",
+  "PostalCode": "10-001"
+}
+
+
+###
+
+DELETE {{Restaurants.API_HostAddress}}/api/restaurants/2
+
+###
+
+PATCH {{Restaurants.API_HostAddress}}/api/restaurants/3
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "Name": "Sample Patch",
+  "Description": "This Is The Sample Restaurant Description",
+  "HasDelivery": true
+}
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants
+
+###
+
+
+###
+
+GET {{Restaurants.API_HostAddress}}/api/restaurants/1/dish
+
+###
+
+
+
+@restaurantId=5
+@dishId=1
+GET {{Restaurants.API_HostAddress}}/api/restaurants/{{restaurantId}}/dish/{{dishId}}
+
+###
+
+DELETE {{Restaurants.API_HostAddress}}/api/restaurants/5/dish
+
+###
+
+
+POST {{Restaurants.API_HostAddress}}/api/restaurants/5/dish
+Content-Type: application/json
+
+{
+  "Name": "Spaghetti Bolognese",
+  "Description": "Classic Italian pasta dish with rich meat sauce",
+  "Price": 50,
+  "KiloCalories": 10
+}
+
+###
+
+
+POST {{Restaurants.API_HostAddress}}/api/identity/register
+Content-Type: application/json
+
+{
+  "email": "admin@test.com",
+  "password": "Password1!"
+}
+
+###
+
+POST {{Restaurants.API_HostAddress}}/api/identity/login
+Content-Type: application/json
+
+{
+  "email": "admin@test.com",
+  "password": "Password1!"
+}
+
